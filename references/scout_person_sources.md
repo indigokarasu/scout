@@ -1,7 +1,7 @@
 # Scout Person-Specific OSINT Sources
 
 Curated list of person-specific OSINT tools and APIs, organized by capability.
-Updated: 2026-11-22. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
+Updated: 2026-11-29. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
 soxoj/awesome-osint-mcp-servers, christinminor459/OnionClaw (README unreachable this cycle;
 last known state retained), plus APIs-for-OSINT people/email/phone/face sections.
 
@@ -18,22 +18,22 @@ last known state retained), plus APIs-for-OSINT people/email/phone/face sections
 
 Find accounts belonging to a person across platforms.
 
-| Tool | Install | Scope | Speed | Notes |
-|------|---------|-------|-------|-------|
-| **Sherlock** | `pip install sherlock` | 400+ sites | ~30s | Already integrated. First-pass username checker. |
-| **Maigret** | `pip install maigret` | 3000+ sites | ~60s | Deeper than Sherlock. Collects profile text, metadata. Use as second pass when Sherlock returns thin results. |
-| **WhatsMyName** | Web API / `pip install whatsmyname` | 600+ sites | ~20s | Lightweight. Good for quick validation of a known username. |
-| **Holehe** | `pip install holehe` | 100+ sites | ~30s | Email-based username discovery. Checks which sites an email is registered on via password-reset flows. |
-| **NexFil** | `pip install nexfil` | 350+ sites | ~30s | Fast, lightweight username checker. |
-| **Blackbird** | `pip install blackbird` | 600+ sites | ~45s | Includes AI-based profile matching to reduce false positives. |
-| **Social Analyzer** | `pip install social-analyzer` | 1000+ sites | ~120s | Slowest but broadest. Use for high-value targets when other tools return thin results. |
-| **Trace** | Web (trace.manus.space) | 600+ sites | ~30s | Also handles email, phone, name. Includes breach detection and AI risk scoring. |
-| **Antisocial** | `pip install antisocial` | 500+ sites | ~45s | Three-tier verification (API → browser → HTTP). Reduces false positives to ~5%. |
-| **SherlockEye** | Web (sherlockeye.io) | OSINT by username | ~30s | Public data linked to usernames across web sources. |
-| **Digital Footprint Check** | Web (digitalfootprintcheck.com) | 100+ sites | ~20s | Free username checker across hundreds of sites. |
-| **Seekr** | `pip install seekr` | Multi-source | ~60s | All-in-one OSINT toolkit with web UI. Username checking + note taking. |
-| **User Searcher** | Web (user-searcher.com) | 2000+ sites | ~60s | Free username search across 2000+ websites. |
-| **Castrick** | Web (castrickclues.com) | Multi-platform | ~30s | Find social media accounts with email, username, and phone number. |
+|| Tool | Install | Scope | Speed | Notes |
+||------|---------|-------|-------|-------|
+|| **Sherlock** | `pip install sherlock` | 400+ sites | ~30s | Already integrated. First-pass username checker. |
+|| **Maigret** | `pip install maigret` | 3000+ sites | ~60s | Deeper than Sherlock. Collects profile text, metadata. Use as second pass when Sherlock returns thin results. |
+|| **WhatsMyName** | Web API / `pip install whatsmyname` | 600+ sites | ~20s | Lightweight. Good for quick validation of a known username. |
+|| **Holehe** | `pip install holehe` | 100+ sites | ~30s | Email-based username discovery. Checks which sites an email is registered on via password-reset flows. |
+|| **NexFil** | `pip install nexfil` | 350+ sites | ~30s | Fast, lightweight username checker. |
+|| **Blackbird** | `pip install blackbird` | 600+ sites | ~45s | Includes AI-based profile matching to reduce false positives. |
+|| **Social Analyzer** | `pip install social-analyzer` | 1000+ sites | ~120s | Slowest but broadest. Use for high-value targets when other tools return thin results. |
+|| **Trace** | Web (trace.manus.space) | 600+ sites | ~30s | Also handles email, phone, name. Includes breach detection and AI risk scoring. |
+|| **Antisocial** | `pip install antisocial` | 500+ sites | ~45s | Three-tier verification (API → browser → HTTP). Reduces false positives to ~5%. |
+|| **SherlockEye** | Web (sherlockeye.io) | OSINT by username | ~30s | Public data linked to usernames across web sources. |
+|| **Digital Footprint Check** | Web (digitalfootprintcheck.com) | 100+ sites | ~20s | Free username checker across hundreds of sites. |
+|| **Seekr** | `pip install seekr` | Multi-source | ~60s | All-in-one OSINT toolkit with web UI. Username checking + note taking. |
+|| **User Searcher** | Web (user-searcher.com) | 2000+ sites | ~60s | Free username search across 2000+ websites. |
+|| **Castrick** | Web (castrickclues.com) | Multi-platform | ~30s | Find social media accounts with email, username, and phone number. |
 || **Predicta Search** | Web (predictasearch.com) | Multi-platform | ~30s | Search for social accounts with email and phone. |
 || **CheckUser** | Web (checkuser.vercel.app) | Username search | ~15s | Quick username search across social networks. |
 || **IDCrawl** | Web (idcrawl.com/username) | Username search | ~20s | Search for a username in popular social networks. |
@@ -67,27 +67,27 @@ Find accounts belonging to a person across platforms.
 
 Discover accounts, breaches, and metadata linked to an email address.
 
-| Tool | Install | Type | Free | Notes |
-|------|---------|------|------|-------|
-| **Holehe** | `pip install holehe` | Account discovery | Yes | Checks 100+ sites via password-reset. |
-| **h8mail** | `pip install h8mail` | Breach hunting | Yes | Searches 20+ breach databases locally. Supports chasing related emails. |
-| **HaveIBeenPwned** | API (hibp-api-key) | Breach check | Yes (rate-limited) | Canonical breach database. API key required for domain search. |
-| **EmailRep** | API (emailrep.io) | Reputation/risk | Yes (no key, rate-limited) | Returns risk score, associated profiles, breach exposure. |
-| **LeakCheck** | API (leakcheck.io) | Breach search | Freemium | 7.5B+ entries. Search by email, username, domain. |
-| **DeHashed** | API (dehashed.com) | Breach search | Freemium | Aggregated breach data. |
-| **Ghunt** | `pip install ghunt` | Google account | Yes | Investigates Google emails — finds Google Maps reviews, Photos, YouTube channel. |
-| **Gyrecon** | `pip install gyrecon` | GitHub email | Yes | Scans GitHub for exposed emails and names in commits. |
-| **Epieos Tools** | Web (tools.epieos.com) | Email OSINT | Yes | Collection of free OSINT tools for email investigations (Google, Skype, etc.). |
-| **MailAccess** | `pip install mailaccess` | Multi-platform + breach | Yes | Checks 800+ platforms, HIBP, infostealer logs. Cross-platform identity graph with confidence scoring. |
-| **LeakRadar** | API (leakradar.io) | Stealer log scan | Freemium | Scans compromised emails/domains in infostealer logs. Real-time alerts. |
-| **Minerva OSINT** | Web (minervaosint.com) | Email search | Yes | Aggregates data on a target email from 100+ websites. |
-| **IntelBase** | API (intelbase.is) | Email forensics | Freemium | Reverse email lookup + email data enrichment. |
-| **user-scanner** | `pip install user-scanner` | Email/site check | Yes | Scans a given email across popular sites, games, and retrieves registration info. |
-| **EVA** | API (eva.pingutil.com) | Email verification | Yes | Measures email deliverability and quality. |
-| **Mailboxlayer** | API (mailboxlayer.com) | Email verification | Freemium | 100 requests free, 5000/month — $14.49. Simple REST API. |
-| **EmailCrawlr** | API (emailcrawlr.com) | Domain email search | Freemium | 200 requests free. Find all emails associated with a domain. |
-| **Kickbox** | API (open.kickbox.com) | Email verification | Yes | Free email verification API. |
-| **Reacher** | API (reacher.email) | Real-time verification | Yes | Rust-based, 100% open-source email verification API. |
+|| Tool | Install | Type | Free | Notes |
+||------|---------|------|------|-------|
+|| **Holehe** | `pip install holehe` | Account discovery | Yes | Checks 100+ sites via password-reset. |
+|| **h8mail** | `pip install h8mail` | Breach hunting | Yes | Searches 20+ breach databases locally. Supports chasing related emails. |
+|| **HaveIBeenPwned** | API (hibp-api-key) | Breach check | Yes (rate-limited) | Canonical breach database. API key required for domain search. |
+|| **EmailRep** | API (emailrep.io) | Reputation/risk | Yes (no key, rate-limited) | Returns risk score, associated profiles, breach exposure. |
+|| **LeakCheck** | API (leakcheck.io) | Breach search | Freemium | 7.5B+ entries. Search by email, username, domain. |
+|| **DeHashed** | API (dehashed.com) | Breach search | Freemium | Aggregated breach data. |
+|| **Ghunt** | `pip install ghunt` | Google account | Yes | Investigates Google emails — finds Google Maps reviews, Photos, YouTube channel. |
+|| **Gyrecon** | `pip install gyrecon` | GitHub email | Yes | Scans GitHub for exposed emails and names in commits. |
+|| **Epieos Tools** | Web (tools.epieos.com) | Email OSINT | Yes | Collection of free OSINT tools for email investigations (Google, Skype, etc.). |
+|| **MailAccess** | `pip install mailaccess` | Multi-platform + breach | Yes | Checks 800+ platforms, HIBP, infostealer logs. Cross-platform identity graph with confidence scoring. |
+|| **LeakRadar** | API (leakradar.io) | Stealer log scan | Freemium | Scans compromised emails/domains in infostealer logs. Real-time alerts. |
+|| **Minerva OSINT** | Web (minervaosint.com) | Email search | Yes | Aggregates data on a target email from 100+ websites. |
+|| **IntelBase** | API (intelbase.is) | Email forensics | Freemium | Reverse email lookup + email data enrichment. |
+|| **user-scanner** | `pip install user-scanner` | Email/site check | Yes | Scans a given email across popular sites, games, and retrieves registration info. |
+|| **EVA** | API (eva.pingutil.com) | Email verification | Yes | Measures email deliverability and quality. |
+|| **Mailboxlayer** | API (mailboxlayer.com) | Email verification | Freemium | 100 requests free, 5000/month — $14.49. Simple REST API. |
+|| **EmailCrawlr** | API (emailcrawlr.com) | Domain email search | Freemium | 200 requests free. Find all emails associated with a domain. |
+|| **Kickbox** | API (open.kickbox.com) | Email verification | Yes | Free email verification API. |
+|| **Reacher** | API (reacher.email) | Real-time verification | Yes | Rust-based, 100% open-source email verification API. |
 || **OSINT Industries** | API (osint.industries) | Email/phone/search | Freemium | Powerful OSINT platform for investigators. Search emails, phone numbers, other selectors. Free for non-profits. |
 || **FachaAPI** | API (api.facha.dev) | Temp email detection | Yes | Check if an email domain is a temporary/disposable email domain. |
 || **Email Permutator** | Web (polished.app/email-permutator) | Email generation | Yes | Generate potential email addresses for a contact by permutating name patterns. |
@@ -111,6 +111,10 @@ Discover accounts, breaches, and metadata linked to an email address.
 || **OSINTEye** | GitHub (atiilla/OsintEye) | Yes | WPF desktop app for GitHub intelligence, social media reconnaissance and subdomain discovery. [Tier 1] |
 || **VoilaNorbert** | Web (voilanorbert.com/api/) | Paid | Find anyone's contact information for lead research and talent acquisition. From $49/month. [Tier 3] |
 || **looot** | API (looot.ai) + MCP | Paid, no free tier | Work email and phone lookup, email verification, company and people enrichment; pay-per-call API and MCP server. Prepaid balance from $5. [Tier 3] |
+||| **Multirbl** | Web (multirbl.valli.org) | Blacklist check | Yes | Checks 100+ email blacklists in seconds. |
+||| **mxtoolbox** | Web (mxtoolbox.com) | Email troubleshooting | Yes | Free online tools to investigate/troubleshoot email server issues. |
+||| **Spamhaus** | Web (spamhaus.org) | Reputation checker | Yes | Lookup Reputation Checker for IP/domain blacklist status. |
+||| **SpoofCheck** | Web (spoofcheck.com) | Spoofing test | Yes | Free email spoofing test: checks SPF, DKIM, DMARC, MTA-STS, MX records. |
 
 **Scout workflow integration:**
 - When an email is known: run Holehe (account discovery) + h8mail (breach check) in parallel.
@@ -123,14 +127,14 @@ Discover accounts, breaches, and metadata linked to an email address.
 
 Identify the owner and metadata of a phone number.
 
-| Tool | Install | Type | Free | Notes |
-|------|---------|------|------|-------|
-| **PhoneInfoga** | `pip install phoneinfoga` | Phone OSINT | Yes | Carrier, location, line type. Uses free sources (Google, Numverify, OVH). |
-| **Numverify** | API (numverify.com) | Validation/lookup | 250 req/mo free | Global phone validation, 232 countries. |
-| **Twilio Lookup** | API (twilio.com) | Carrier/location | Free credits | Carrier, caller name, line type. ~$0.01/lookup. |
-| **Truecaller** | API (truecaller.com) | Identity | Freemium | Global reverse phone lookup. |
-| **Veriphone** | API (veriphone.io) | Validation/carrier | Yes | 1000 requests/month free. Phone validation and carrier lookup. |
-| **Infobel** | API (infobel.com) | Contact search | Freemium | 164M+ records across 73 countries. Phone + person + address lookup. |
+|| Tool | Install | Type | Free | Notes |
+||------|---------|------|------|-------|
+|| **PhoneInfoga** | `pip install phoneinfoga` | Phone OSINT | Yes | Carrier, location, line type. Uses free sources (Google, Numverify, OVH). |
+|| **Numverify** | API (numverify.com) | Validation/lookup | 250 req/mo free | Global phone validation, 232 countries. |
+|| **Twilio Lookup** | API (twilio.com) | Carrier/location | Free credits | Carrier, caller name, line type. ~$0.01/lookup. |
+|| **Truecaller** | API (truecaller.com) | Identity | Freemium | Global reverse phone lookup. |
+|| **Veriphone** | API (veriphone.io) | Validation/carrier | Yes | 1000 requests/month free. Phone validation and carrier lookup. |
+|| **Infobel** | API (infobel.com) | Contact search | Freemium | 164M+ records across 73 countries. Phone + person + address lookup. |
 || **GetContact** | API (getcontact.com) | Phone identity | Paid | Find info about user by phone number. |
 || **Plivo** | API (plivo.com/lookup) | Carrier/line type | Freemium | Determine carrier, number type, format, and country. From $0.04/request. |
 || **EmobileTracker** | Web (emobiletracker.com) | Phone tracking | Freemium | Track mobile number, location on Google Map, owner name, country, telecom provider. |
@@ -154,17 +158,17 @@ Identify the owner and metadata of a phone number.
 
 Link a face to online profiles and identities.
 
-| Tool | Type | Free | Notes |
-|------|------|------|-------|
-| **FaceCheck.ID** | Face-to-profile | Freemium | Searches social media by face. |
-| **Socialcatfish** | Face + name search | Freemium | 200B+ records. Face, name, email, phone, username. |
-| **Surfface** | Face-to-social | Freemium | Links faces to social media profiles. |
-| **Social Links API** | Face + email + phone | Paid | Individual/company profiling, social media tracking, dark web monitoring. Face search API. |
-| **MRISA** | Reverse image | Yes (self-hosted) | Google reverse image search API. |
-| **PicImageSearch** | Reverse image aggregator | Yes (self-hosted) | Aggregates Google, Yandex, Bing, TinEye. |
-| **Search4faces** | API (search4faces.com/api.html) | Face detection + bounding boxes | Paid | Detect and locate human faces within an image. $21/1000 requests. |
-| **Face++** | API (faceplusplus.com) | Face search by image | Paid | Search for people in social networks by facial image. From $0.03/call. |
-| **BetaFace** | API (betafaceapi.com) | Face analysis + search | Freemium | Scan images/URLs, find faces, verify and identify. 50 images/day free. |
+|| Tool | Type | Free | Notes |
+||------|------|------|-------|
+|| **FaceCheck.ID** | Face-to-profile | Freemium | Searches social media by face. |
+|| **Socialcatfish** | Face + name search | Freemium | 200B+ records. Face, name, email, phone, username. |
+|| **Surfface** | Face-to-social | Freemium | Links faces to social media profiles. |
+|| **Social Links API** | Face + email + phone | Paid | Individual/company profiling, social media tracking, dark web monitoring. Face search API. |
+|| **MRISA** | Reverse image | Yes (self-hosted) | Google reverse image search API. |
+|| **PicImageSearch** | Reverse image aggregator | Yes (self-hosted) | Aggregates Google, Yandex, Bing, TinEye. |
+|| **Search4faces** | API (search4faces.com/api.html) | Face detection + bounding boxes | Paid | Detect and locate human faces within an image. $21/1000 requests. |
+|| **Face++** | API (faceplusplus.com) | Face search by image | Paid | Search for people in social networks by facial image. From $0.03/call. |
+|| **BetaFace** | API (betafaceapi.com) | Face analysis + search | Freemium | Scan images/URLs, find faces, verify and identify. 50 images/day free. |
 || **Bing Images Search API** | API (bing.com/apis/bing-image-search-api) | Reverse image | Freemium | 1,000 free requests/month; reverse image search with thumbnails, full-size URLs and image metadata. |
 || **Google Reverse images search API** | GitHub (SOME-1HING/google-reverse-image-api) | Reverse image | Free | Unofficial Node.js/Express API for Google reverse image search by image URL. |
 || **Dupli Checker** | Web | Yes | Reverse image search by upload, URL, or keyword. [Tier 1] |
@@ -180,6 +184,14 @@ Link a face to online profiles and identities.
 || **TinEyeAPI** | API (services.tineye.com/TinEyeAPI) | Paid | Reverse image search API: verify images, track usage, check uniqueness. From $200/5,000 searches. [Tier 2] |
 || **Picarta** | API (picarta.ai/api) | Yes | Estimate the location where a photo was taken from visual content. 100 requests/day free. [Tier 1] |
 || **Oceanir** | API (docs.oceanir.ai) | Paid | Estimate photo locations from visual content without GPS metadata. Paid credits; API access reviewed. [Tier 2] |
+||| **EXIFEditor.io** | Web | Yes | In-browser EXIF image metadata editor, viewer, and analysis tool. [Tier 1] |
+||| **forensics.media** | Web | Yes | Free in-browser image forensics suite: EXIF/metadata viewer, ELA, clone detection. [Tier 1] |
+||| **JIMPL** | Web | Yes | Online EXIF data viewer. [Tier 1] |
+||| **JPEG Audit** | Web | Yes | Free online JPEG forensics: EXIF/IPTC/XMP/GPS, automated tamper checks. [Tier 1] |
+||| **Metadata Viewer** | Web | Yes | Online EXIF data viewer. [Tier 1] |
+||| **TracePoint** | Web | Yes | Geolocate photo origin via geometric ray intersection. Client-side, no uploads. [Tier 1] |
+||| **TrueScreen C2PA Viewer** | Web | Yes | Reads/validates C2PA Content Credentials, no upload, no account. [Tier 2] |
+||| **WhatsInMyFile** | Web | Yes | In-browser metadata/hidden content checker for photos, PDFs, Office. [Tier 1] |
 
 **Scout workflow integration:**
 - Face search is Tier 2 (requires image input, not always available).
@@ -192,29 +204,29 @@ Link a face to online profiles and identities.
 
 Find people by name, address, or other attributes.
 
-| Tool | Type | Free | Notes |
-|------|------|------|-------|
-| **theHarvester** | `pip install theHarvester` | Names, emails, subdomains | Yes | 40+ sources. Gathers names/emails from public data. |
-| **OpenSanctions** | API (opensanctions.org) | Sanctions/PEP | Yes | Sanctions lists, politically exposed persons. |
-| **FamilyTreeNow** | Web | Genealogy/public records | Yes | Addresses, phone numbers, relatives. No registration. |
-| **VoterRecords** | Web | Voter records | Yes | 100M+ US voter records. |
-| **PeekYou** | Web | People search | Freemium | Aggregates public profiles. |
-| **Pipl** | API | Identity | Paid | Professional identity resolution. Tier 3. |
-| **Spokeo** | Web | People search | Paid | Tier 3. |
-| **BeenVerified** | Web | Background check | Paid | Tier 3. |
-| **Apollo.io** | Web/API | B2B contact finder | Freemium | Free B2B phone & email finder. 1200 credits/year free. |
-| **ContactOut** | API | Professional contact | Paid | Find emails & phone for 300M professionals. Tier 3. |
-| **Judyrecords** | Web | US court records | Yes | Nationwide search of 400M+ US court cases. |
-| **UniCourt** | Web | US court records | Freemium | Nationwide search of 100M+ US court cases. |
-| **VineLink** | Web | US inmate search | Yes | Inmate search linked to US correctional facilities. |
-| **California Justice Watch** | Web/API/MCP | CA judicial records | Yes | District attorneys, public defenders, judges, misconduct records. Free MCP server. |
-| **BuscaPaginasBlancas** | `pip install buscablancas` | Spanish white pages | Yes | OSINT tool for Spanish contact info extraction. |
-| **ITP Infotrack** | Web | People/vehicle/property | Freemium | US people, vehicle, property lookup. |
-| **ZabaSearch** | Web | People search | Yes | Free US people search (name, phone, address). |
-| **FinalNotes** | Web (finalnotes.page) | Obituary research | Yes | Guide for finding obituary records, preserving source trails, turning obituary clues into sourced family-history stories. |
-| **LERS Portal Directory** | Web (ministryofcyberaffairs.com) | Law-enforcement data requests | Yes | Directory of platform law-enforcement data-request portals (WhatsApp, Google, Apple, Telegram, TikTok, Binance). |
-| **OSINTNova** | Web (app.osintnova.com) | AI-powered OSINT | Freemium | AI-powered platform for advanced digital investigations and intelligence analysis. |
-| **AnalyzeID** | Web | Identity analysis | Freemium | Identity analysis and verification platform. |
+|| Tool | Type | Free | Notes |
+||------|------|------|-------|
+|| **theHarvester** | `pip install theHarvester` | Names, emails, subdomains | Yes | 40+ sources. Gathers names/emails from public data. |
+|| **OpenSanctions** | API (opensanctions.org) | Sanctions/PEP | Yes | Sanctions lists, politically exposed persons. |
+|| **FamilyTreeNow** | Web | Genealogy/public records | Yes | Addresses, phone numbers, relatives. No registration. |
+|| **VoterRecords** | Web | Voter records | Yes | 100M+ US voter records. |
+|| **PeekYou** | Web | People search | Freemium | Aggregates public profiles. |
+|| **Pipl** | API | Identity | Paid | Professional identity resolution. Tier 3. |
+|| **Spokeo** | Web | People search | Paid | Tier 3. |
+|| **BeenVerified** | Web | Background check | Paid | Tier 3. |
+|| **Apollo.io** | Web/API | B2B contact finder | Freemium | Free B2B phone & email finder. 1200 credits/year free. |
+|| **ContactOut** | API | Professional contact | Paid | Find emails & phone for 300M professionals. Tier 3. |
+|| **Judyrecords** | Web | US court records | Yes | Nationwide search of 400M+ US court cases. |
+|| **UniCourt** | Web | US court records | Freemium | Nationwide search of 100M+ US court cases. |
+|| **VineLink** | Web | US inmate search | Yes | Inmate search linked to US correctional facilities. |
+|| **California Justice Watch** | Web/API/MCP | CA judicial records | Yes | District attorneys, public defenders, judges, misconduct records. Free MCP server. |
+|| **BuscaPaginasBlancas** | `pip install buscablancas` | Spanish white pages | Yes | OSINT tool for Spanish contact info extraction. |
+|| **ITP Infotrack** | Web | People/vehicle/property | Freemium | US people, vehicle, property lookup. |
+|| **ZabaSearch** | Web | People search | Yes | Free US people search (name, phone, address). |
+|| **FinalNotes** | Web (finalnotes.page) | Obituary research | Yes | Guide for finding obituary records, preserving source trails, turning obituary clues into sourced family-history stories. |
+|| **LERS Portal Directory** | Web (ministryofcyberaffairs.com) | Law-enforcement data requests | Yes | Directory of platform law-enforcement data-request portals (WhatsApp, Google, Apple, Telegram, TikTok, Binance). |
+|| **OSINTNova** | Web (app.osintnova.com) | AI-powered OSINT | Freemium | AI-powered platform for advanced digital investigations and intelligence analysis. |
+|| **AnalyzeID** | Web | Identity analysis | Freemium | Identity analysis and verification platform. |
 || **192 (UK)** | Web (192.com) | People search | Freemium | Search by person, business, or address in the UK; limited free info, premium upsell. |
 || **411 (US)** | Web (411.com) | People search | Freemium | Person, phone number, address, and business search; limited free info, premium upsell. |
 || **Black Book Online** | Web (blackbookonline.info) | Public records | Yes | Free nationwide directory of public record lookups. |
@@ -287,6 +299,9 @@ Find people by name, address, or other attributes.
 || **SocialData API** | API (socialdata.tools) | Paid | Unofficial Twitter API: scrape tweets by user, hashtag or keyword, and user profiles. $0.20 per 1,000 results. [Tier 2] |
 || **xdataapi.io** | API + MCP | Paid | Read-only public X data: profiles, tweets, threads, followers, search. MCP server and SDKs. $0.06-$0.125 per 1,000 items; 5,000 free credits. [Tier 2] |
 || **DataXAPI** | API + MCP | Paid | Public posts, comments, accounts, search and hot lists from Douyin, Xiaohongshu, WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, X, YouTube, Instagram, Reddit; Meta and Google ad libraries. Pay per call from $0.0003; up to 333 calls free. [Tier 2] |
+||| **HimeraSearch** | Web (himerasearch.com) | OSINT/HUMINT | Freemium | OSINT/HUMINT search: phones, emails, vehicles, people, courts. [Tier 2] |
+||| **Detectiva** | Web (detectiva.io) | Phone/email lookup | Freemium | Phone/email lookup with 6 search types. [Tier 2] |
+||| **WhatsApp CheckLeaked** | Web (whatsapp.checkleaked.cc) | WhatsApp lookup | Freemium | WhatsApp number search & profile photo checker. API option. [Tier 2] |
 
 **Scout workflow integration:**
 - theHarvester is a Tier 1 default — run it on every person research request
@@ -301,23 +316,23 @@ Find people by name, address, or other attributes.
 
 Find compromised credentials and leaked personal data.
 
-| Tool | Type | Free | Notes |
-|------|------|------|-------|
-| **h8mail** | `pip install h8mail` | Multi-breach search | Yes | Local search across 20+ breach databases. |
-| **HaveIBeenPwned** | API | Breach database | Yes (rate-limited) | Canonical source. |
-| **LeakCheck** | API | Breach search | Freemium | 7.5B+ entries. |
-| **LeakIX** | API (leakix.net) | Exposed data | Freemium | Exposed databases, leaks. |
-| **IntelX** | API (intelx.io) | Dark web + leaks | Freemium | Pastes, leaks, dark web. |
-| **InfoStealers** | Web (infostealers.info) | Infostealer logs | Yes | Darknet-exposed infostealer logs. |
-| **Leaker** | `pip install leaker` | Multi-breach CLI | Yes | Passive leak enumeration across 10 breach databases simultaneously. |
-| **OsintCat** | API (osintcat.net) | Email breach check | Yes | Fast breach lookup across multiple databases. Simple API. |
-| **StealSeek** | Web (stealseek.io) | Breach search | Yes | Search and analyze data breaches. |
-| **Venacus** | API (venacus.com) | Breach monitoring | Freemium | Search for data breaches and get notified of new compromises. |
-| **NOX** | GitHub (nox-project/nox-framework) | Deep breach analysis | Yes | Recursive async framework for deep breach analysis and identity pivoting. |
-| **CredenShow** | Web (credenshow.com) | Compromised credentials | Freemium | Identify compromised credentials before others do. |
-| **HIB Ransomed** | Web (haveibeenransom.com) | Ransomware leak check | Yes | Check if data has been leaked in ransomware incidents. |
-| **HEROIC.NOW** | Web (heroic.com) | Dark web leak scan | Freemium | Scan identities for dark web data leaks. Free tier available. |
-| **IKnowYour.Dad** | Web (iknowyour.dad) | Breach search engine | Yes | Data breach search engine. |
+|| Tool | Type | Free | Notes |
+||------|------|------|-------|
+|| **h8mail** | `pip install h8mail` | Multi-breach search | Yes | Local search across 20+ breach databases. |
+|| **HaveIBeenPwned** | API | Breach database | Yes (rate-limited) | Canonical source. |
+|| **LeakCheck** | API | Breach search | Freemium | 7.5B+ entries. |
+|| **LeakIX** | API (leakix.net) | Exposed data | Freemium | Exposed databases, leaks. |
+|| **IntelX** | API (intelx.io) | Dark web + leaks | Freemium | Pastes, leaks, dark web. |
+|| **InfoStealers** | Web (infostealers.info) | Infostealer logs | Yes | Darknet-exposed infostealer logs. |
+|| **Leaker** | `pip install leaker` | Multi-breach CLI | Yes | Passive leak enumeration across 10 breach databases simultaneously. |
+|| **OsintCat** | API (osintcat.net) | Email breach check | Yes | Fast breach lookup across multiple databases. Simple API. |
+|| **StealSeek** | Web (stealseek.io) | Breach search | Yes | Search and analyze data breaches. |
+|| **Venacus** | API (venacus.com) | Breach monitoring | Freemium | Search for data breaches and get notified of new compromises. |
+|| **NOX** | GitHub (nox-project/nox-framework) | Deep breach analysis | Yes | Recursive async framework for deep breach analysis and identity pivoting. |
+|| **CredenShow** | Web (credenshow.com) | Compromised credentials | Freemium | Identify compromised credentials before others do. |
+|| **HIB Ransomed** | Web (haveibeenransom.com) | Ransomware leak check | Yes | Check if data has been leaked in ransomware incidents. |
+|| **HEROIC.NOW** | Web (heroic.com) | Dark web leak scan | Freemium | Scan identities for dark web data leaks. Free tier available. |
+|| **IKnowYour.Dad** | Web (iknowyour.dad) | Breach search engine | Yes | Data breach search engine. |
 || **BreachDirectory.com** | API (breachdirectory.com) | Breach search | Free | Search domain in data breach databases. |
 || **LeekLookup** | API (leak-lookup.com) | Multi-field breach search | Freemium | Search domain, email, fullname, IP, phone, password, username in leaks. 10 requests free. |
 || **LeakPeek** | API (leakpeek.io) | Leak database search | Paid | Search in leak databases. $9.99/4 weeks unlimited. |
@@ -325,6 +340,9 @@ Find compromised credentials and leaked personal data.
 || **BreachDirectory.org** | API (rapidapi.com/rohan-patra/api/breachdirectory) | Breach search | Freemium | Search domain, email, fullname, IP, phone, password, username in breaches. 50 req/mo free. |
 || **CheckLeaked** | Web/API (checkleaked.cc) | Breach search | Freemium | Email, username, or phone breach check showing sources; free searches, developer API and chat bots. |
 || **Hudson Rock** | Web (cavalier.hudsonrock.com/docs) | Infostealer search | Yes | Search whether a domain, email address, or username was compromised in global infostealer campaigns. |
+||| **Breach House** | API (breachhouse.io) | Ransomware/stealer leaks | Freemium | Search ransomware leaks, stealer logs, traditional breaches by company/domain/email. [Tier 2] |
+||| **Lunar Domain Exposure API** | API (lunardomain.com) | Infostealer exposure | Freemium | Aggregated domain exposure from infostealer logs and breaches (12-month window). [Tier 2] |
+||| **Have I Been Ransomed?** | Web (haveibeenransomed.com) | Ransomware leak check | Yes | Check if email, phone or company leaked by ransomware/stealers/breaches. [Tier 1] |
 
 **Scout workflow integration:**
 - h8mail + HIBP run in parallel when email is known.
@@ -337,13 +355,13 @@ Find compromised credentials and leaked personal data.
 
 Search for a person's data on dark web markets, leak boards, paste sites, and forums.
 
-| Tool | Type | Free | Notes |
-|------|------|------|-------|
-| **OnionClaw** | Tor dark web search + fetch + pipeline | Yes (needs Tor) | 18 dark web search engines, .onion fetching, circuit rotation, Robin-based LLM pipeline. Based on SICRY engine. Most complete dark web OSINT toolkit available. |
-| **Robin** | AI dark web search | Yes (needs Tor + LLM) | Searches dark web engines via Tor, uses LLM to filter. Overlaps with OnionClaw; use Robin when you already have it configured, OnionClaw when starting fresh. |
-| **Ahmia** | Web (ahmia.fi) | .onion search | Yes | Clearnet gateway to Tor search. Accessible via SearXNG if `.onion` indexing is enabled. |
-| **Onion Lookup** | API (onion.ail-project.org) | .onion metadata | Yes | Check existence of Tor hidden services and retrieve associated metadata. |
-| **Darksearch.io** | API (darksearch.io/apidoc) | .onion search | Free | Search by websites in .onion zone. |
+|| Tool | Type | Free | Notes |
+||------|------|------|-------|
+|| **OnionClaw** | Tor dark web search + fetch + pipeline | Yes (needs Tor) | 18 dark web search engines, .onion fetching, circuit rotation, Robin-based LLM pipeline. Based on SICRY engine. Most complete dark web OSINT toolkit available. |
+|| **Robin** | AI dark web search | Yes (needs Tor + LLM) | Searches dark web engines via Tor, uses LLM to filter. Overlaps with OnionClaw; use Robin when you already have it configured, OnionClaw when starting fresh. |
+|| **Ahmia** | Web (ahmia.fi) | .onion search | Yes | Clearnet gateway to Tor search. Accessible via SearXNG if `.onion` indexing is enabled. |
+|| **Onion Lookup** | API (onion.ail-project.org) | .onion metadata | Yes | Check existence of Tor hidden services and retrieve associated metadata. |
+|| **Darksearch.io** | API (darksearch.io/apidoc) | .onion search | Free | Search by websites in .onion zone. |
 || **Aleph Open Search** | Web (open-search.aleph-networks.eu) | Dark web search | Yes | Dark web search engine indexing .onion content. |
 
 **OnionClaw details:**
@@ -392,32 +410,29 @@ theHarvester -d linkedin.com -b bing,google -l 200 -q "John Doe"
 
 These are MCP servers that can be connected via the `native-mcp` skill or `mcporter`:
 
-| MCP Server | Source | Person Capability |
-|------------|--------|-------------------|
-| **Maigret MCP** | BurtTheCoder/mcp-maigret | Username enumeration |
-| **Shodan MCP** | BurtTheCoder/mcp-shodan | IP/email infrastructure |
-| **VirusTotal MCP** | BurtTheCoder/mcp-virustotal | Domain/URL/email reputation |
-| **DNSTwist MCP** | BurtTheCoder/mcp-dnstwist | Typosquatting detection |
-| **ContrastAPI** | UPinar/contrastapi | 49 security/OSINT tools |
-| **OSINT Toolkit MCP** | pulsemcp.com | WHOIS, Nmap, DNS, typosquatting |
-| **CompanyScope MCP** | Stewyboy1990/companyscope-mcp | Company + person intelligence |
-| **OpenRegistry MCP** | sophymarine/openregistry | 27 corporate registries |
-| **Not Human Search** | nothumansearch.ai | MCP server discovery (8600+ servers) |
-| **Xquik** | Xquik-dev/x-twitter-scraper | X (Twitter) data extraction, 40+ REST API endpoints, real-time monitoring |
-| **Expose Team** | expose.team | AI-powered OSINT, credit-based ($8+/mo) |
-| **Checko MCP** | Nymaxxx/checko-mcp | Russian company/individual verification (EGRUL/EGRIP), paid |
-| **StockScope** | Stewyboy1990/companyscope-mcp | SEC EDGAR financial intelligence, free |
-| **AnySite** | anysite.io | Structured data from 115+ endpoints across 40+ platforms (LinkedIn, Instagram, X, Reddit, YouTube, GitHub, Amazon) — 7-day free trial, then paid |
-| **Bright Data MCP** | brightdata/brightdata-mcp | Real-time web search, scraping, structured data from 60+ sources (LinkedIn, TikTok, Google Maps, etc.) — free tier 5,000 req/mo |
-| **US Business Data MCP** | avabuildsdata/mcp-us-business-data | Secretary of State business registrations (17 US states), building permits (400+ cities), Yellow Pages — paid |
-| **OpenOSINT** | OpenOSINT/OpenOSINT | AI-powered OSINT agent with interactive REPL, MCP server, and CLI — free tier available |
-| **TWZRD Agent Intel** | intel.twzrd.xyz | Blockchain OSINT for AI agent trust scoring (Solana wallet history, transaction patterns) — free preflight + paid signed receipts |
-| **The Stall** | the-stall.intuitek.ai | Multi-tool blockchain OSINT: OFAC sanctions screening (19k+ SDN), wallet risk scoring, agent KYA trust scoring — pay-per-call via x402 USDC on Base |
-| **Voidly** | @voidly/mcp-server (npm) | Censorship intelligence | Free | 116 tools across 119+ countries. Query OONI/IODA/CensoredPlanet evidence, check domain blocking, ISP risk scores, ML shutdown forecasts. No API key. |
-| **BGPT MCP** | bgpt.pro/mcp | Scientific paper search | Freemium | Structured full-text evidence: methods, sample sizes, results, limitations. Free tier: 50 results. |
-| **Helium MCP** | heliumtrades.com/mcp-page | News bias scoring | Freemium | 37-dimensional news bias scoring across 216 sources, market data, ML options pricing. |
-| **DataNexus MCP** | smithery.ai | Public records intelligence | Freemium | 55 tools across 7 domains: domain recon, patent search, US government contracts, regulatory filings, nonprofit data, CVE/SBOM, professional license verification. No API key required for free tier. |
-| **ZoomEye MCP** | zoomeye-ai/mcp_zoomeye | Network asset info | Freemium | Query ZoomEye for network asset info. 7-day free trial, requires API key. |
+|| MCP Server | Source | Person Capability |
+||------------|--------|-------------------|
+|| **Maigret MCP** | BurtTheCoder/mcp-maigret | Username enumeration |
+|| **Shodan MCP** | BurtTheCoder/mcp-shodan | IP/email infrastructure |
+|| **VirusTotal MCP** | BurtTheCoder/mcp-virustotal | Domain/URL/email reputation |
+|| **DNSTwist MCP** | BurtTheCoder/mcp-dnstwist | Typosquatting detection |
+|| **OSINT Toolkit MCP** | pulsemcp.com | WHOIS, Nmap, DNS, typosquatting |
+|| **CompanyScope MCP** | Stewyboy1990/companyscope-mcp | Company + person intelligence |
+|| **OpenRegistry MCP** | sophymarine/openregistry | 27 corporate registries |
+|| **Not Human Search** | nothumansearch.ai | MCP server discovery (8600+ servers) |
+|| **Checko MCP** | Nymaxxx/checko-mcp | Russian company/individual verification (EGRUL/EGRIP), paid |
+|| **StockScope** | Stewyboy1990/companyscope-mcp | SEC EDGAR financial intelligence, free |
+|| **AnySite** | anysite.io | Structured data from 115+ endpoints across 40+ platforms (LinkedIn, Instagram, X, Reddit, YouTube, GitHub, Amazon) — 7-day free trial, then paid |
+|| **Bright Data MCP** | brightdata/brightdata-mcp | Real-time web search, scraping, structured data from 60+ sources (LinkedIn, TikTok, Google Maps, etc.) — free tier 5,000 req/mo |
+|| **US Business Data MCP** | avabuildsdata/mcp-us-business-data | Secretary of State business registrations (17 US states), building permits (400+ cities), Yellow Pages — paid |
+|| **OpenOSINT** | OpenOSINT/OpenOSINT | AI-powered OSINT agent with interactive REPL, MCP server, and CLI — free tier available |
+|| **TWZRD Agent Intel** | intel.twzrd.xyz | Blockchain OSINT for AI agent trust scoring (Solana wallet history, transaction patterns) — free preflight + paid signed receipts |
+|| **The Stall** | the-stall.intuitek.ai | Multi-tool blockchain OSINT: OFAC sanctions screening (19k+ SDN), wallet risk scoring, agent KYA trust scoring — pay-per-call via x402 USDC on Base |
+|| **Voidly** | @voidly/mcp-server (npm) | Censorship intelligence | Free | 116 tools across 119+ countries. Query OONI/IODA/CensoredPlanet evidence, check domain blocking, ISP risk scores, ML shutdown forecasts. No API key. |
+|| **BGPT MCP** | bgpt.pro/mcp | Scientific paper search | Freemium | Structured full-text evidence: methods, sample sizes, results, limitations. Free tier: 50 results. |
+|| **Helium MCP** | heliumtrades.com/mcp-page | News bias scoring | Freemium | 37-dimensional news bias scoring across 216 sources, market data, ML options pricing. |
+|| **DataNexus MCP** | smithery.ai | Public records intelligence | Freemium | 55 tools across 7 domains: domain recon, patent search, US government contracts, regulatory filings, nonprofit data, CVE/SBOM, professional license verification. No API key required for free tier. |
+|| **ZoomEye MCP** | zoomeye-ai/mcp_zoomeye | Network asset info | Freemium | Query ZoomEye for network asset info. 7-day free trial, requires API key. |
 || **Consensus OSINT** | OSINT-Experts-Society/Consensus-OSINT | Person lookups | Free | Local MCP server for username, email, phone and web-page lookups; 7 tools with structured, paginated results. `consensus mcp --transport stdio`. |
 || **OSINT Tools MCP** | frishtik/osint-tools-mcp-server | Person lookups | Free | Wraps Sherlock, Blackbird, Maigret, Holehe, Ghunt, theHarvester and SpiderFoot behind one MCP server; installs the underlying CLIs itself. |
 || **OSINT Toolbox MCP** | renkagod/osint-toolbox-mcp | Person lookups | Free | Runs 12 OSINT tools locally: Sherlock, Maigret, Blackbird, Holehe, Ghunt, theHarvester, SpiderFoot, subfinder, dnsrecon, dnstwist, PhoneInfoga, ExifTool, plus WHOIS/DNS/crt.sh/Wayback. No API keys. |
@@ -464,7 +479,6 @@ These are MCP servers that can be connected via the `native-mcp` skill or `mcpor
 - Not Human Search is the meta-discovery engine — use it to find new OSINT MCP servers.
 
 ---
-
 ## Source Priority Matrix
 
 For a typical person research request, run in this order:
