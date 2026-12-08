@@ -1,7 +1,7 @@
 # Scout Person-Specific OSINT Sources
 
 Curated list of person-specific OSINT tools and APIs, organized by capability.
-Updated: 2026-11-29. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
+Updated: 2026-12-06. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
 soxoj/awesome-osint-mcp-servers, christinminor459/OnionClaw (README unreachable this cycle;
 last known state retained), plus APIs-for-OSINT people/email/phone/face sections.
 
