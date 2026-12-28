@@ -1,9 +1,11 @@
 # Scout Person-Specific OSINT Sources
 
 Curated list of person-specific OSINT tools and APIs, organized by capability.
-Updated: 2026-12-20. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
-soxoj/awesome-osint-mcp-servers, christinminor459/OnionClaw (README unreachable again this cycle (404);
-last known state retained), plus APIs-for-OSINT people/email/phone/face sections.
+Updated: 2026-12-27. Sources reviewed from jivoi/awesome-osint, cipher387/API-s-for-OSINT,
+soxoj/awesome-osint-mcp-servers (all three changed since the 2026-12-13 refresh); OnionClaw README
+still 404 (last known state retained). Added: Parmak İzi and sherlock-rs (§1), OSINT.SX registration
+check (§2), and §9 MCP servers OSINT.SX, Fetchproof, ScrapingRabbit, ScraperSocial, Reddit Scraper,
+LinkedIn People Search API, LinkedIn Profile API, Telegram OSINT, GitHub Commit Email OSINT, Signal Lab.
 
 ## Selection criteria
 
@@ -54,6 +56,8 @@ Find accounts belonging to a person across platforms.
 || **Telerecon** | GitHub (sockysec/Telerecon) | Telegram | ~60s | Reconnaissance framework for researching and investigating Telegram. |
 || **Teleteg** | Web (teleteg.com) | Telegram | ~30s | Telegram search engine and channel catalog; 10 results on the free plan. |
 || **Tme-s** | GitHub (axmaier/tme-s) | Telegram | ~30s | Reads public Telegram channels via logged-out t.me/s previews; no API key, phone number, or account. |
+|| **Parmak İzi** | GitHub (cybergah/parmakizi) | 87 public platforms | — | Username check across 87 public platforms; every rule re-verified weekly against a known account, unclear answers reported as unclear instead of hits. CLI with Tor/proxy support; web version at parmakizi.cybergah.com. |
+|| **sherlock-rs** | GitHub (ashhal-kaleem/sherlock-rs) | 481 social networks | ~30s | Rust reimplementation of Sherlock: hunts social-media accounts by username across 481 social networks. |
 
 **Scout workflow integration:**
 - Step 5 (handle expansion) already runs Sherlock. Add Maigret as a second-pass
@@ -73,6 +77,7 @@ Discover accounts, breaches, and metadata linked to an email address.
 || **h8mail** | `pip install h8mail` | Breach hunting | Yes | Searches 20+ breach databases locally. Supports chasing related emails. |
 || **HaveIBeenPwned** | API (hibp-api-key) | Breach check | Yes (rate-limited) | Canonical breach database. API key required for domain search. |
 || **EmailRep** | API (emailrep.io) | Reputation/risk | Yes (no key, rate-limited) | Returns risk score, associated profiles, breach exposure. |
+|| **OSINT.SX** | API + MCP (osint.sx/api; osintsx/osintsx-mcp) | Registration check | Paid key | Which of hundreds of sites an email, phone or username is registered on, with the profile each site shows; also X username history, Steam/Epic/Google/Microsoft lookups and Instagram/TikTok share-link traces. [Tier 2] |
 || **LeakCheck** | API (leakcheck.io) | Breach search | Freemium | 7.5B+ entries. Search by email, username, domain. |
 || **DeHashed** | API (dehashed.com) | Breach search | Freemium | Aggregated breach data. |
 || **Ghunt** | `pip install ghunt` | Google account | Yes | Investigates Google emails — finds Google Maps reviews, Photos, YouTube channel. |
@@ -472,6 +477,16 @@ These are MCP servers that can be connected via the `native-mcp` skill or `mcpor
 || **Iris** | iriscan.app/mcp | Wallet attribution on Solana, EVM, Bitcoin, Tron: funding sources, money flows, labels from 640,000+ known addresses, mixer/bridge traces. 10 free analyses, then 3/day. [Tier 2] |
 || **Tanod** | tanod.dev | Pre-transaction risk verdict, OFAC SDN crypto-address screening, token/transaction/ENS lookups, RDAP/DNS/IP. 200+ tools. Small free daily tier, then x402. [Tier 1] |
 || **Bridge Watch** | LakeSky/bridge-watch | On-chain address intelligence on Base: resolve EVM addresses against 104,209 labeled entities (exchanges, bridges, contracts). Free anonymous tier, then x402. [Tier 2] |
+|| **OSINT.SX** | osintsx/osintsx-mcp | Email/phone/username registration across hundreds of sites with shown profiles; X username history, Steam, Google Gaia ID, Microsoft, Instagram/TikTok share-link traces. Needs paid OSINT.SX API key. [Tier 2] |
+|| **Fetchproof** | slurpsyrup/fetchproof-mcp | Public profiles, posts, comments, followers and transcripts from TikTok, Instagram, YouTube, Facebook, X, Reddit, Telegram plus Meta/Google Ad Libraries; 130+ tools. API key, 100 free credits; stdio via `npx -y @fetchproof/mcp`. [Tier 2] |
+|| **ScrapingRabbit** | scrapingrabbit/scrapingrabbit-mcp | Public profiles, posts, comments and video transcripts from TikTok, YouTube, X, Threads, Bluesky, Telegram, Weibo and more — no account on those platforms. 170+ tools; API key with free signup credits. [Tier 2] |
+|| **ScraperSocial** | scrapersocial.com/mcp | Public profiles, posts, comment threads, hashtag/keyword search and video transcripts from TikTok, Instagram, LinkedIn, X, Facebook, Threads, Reddit. 14 read-only tools; hosted, free tier then paid plans. [Tier 2] |
+|| **Reddit Scraper MCP** | harshmaur/reddit-scraper-pro-mcp | Reddit keyword search, posts, full comment threads, subreddits and user post/comment history as JSON. Apify token; pay per result, free plan covers small runs. [Tier 2] |
+|| **LinkedIn People Search API** | alphaosint via MCP: mcp.apify.com/?tools=johnvc/linkedin-people-search-api | Public LinkedIn people search by name, title, company, school or location; headline, employer, work history, education. No LinkedIn login; Apify OAuth/token. [Tier 2] |
+|| **LinkedIn Profile API** | alphaosint via MCP: mcp.apify.com/?tools=johnvc/linkedin-profile-api | Public LinkedIn person lookup by profile URL: name, headline, location, company, work history, education, follower count. No LinkedIn login; Apify OAuth/token. [Tier 2] |
+|| **Telegram Channel & Message OSINT** | willowswt/telegram-osint-mcp | Public Telegram channel metadata, paginated message history, outbound URLs, emails and crypto addresses. Apify (free monthly credit) or stdio (`npx -y github:willowswt/telegram-osint-mcp`). [Tier 2] |
+|| **GitHub Developer & Commit Email OSINT** | willowswt/github-developer-leads-mcp | Public commit author emails via GitHub Atom feeds and patch inspection, plus linked profile bio, company and personal-site contacts. Apify free monthly credit or stdio. [Tier 2] |
+|| **Signal Lab** | signal-lab.qdt.ai/api/mcp | Meta-discovery: catalog of free OSINT sources with licence, sign-up needs and daily reachability checks, plus weekly public MCP-server audits. [Tier 1] |
 
 **Scout workflow integration:**
 - See `scout_mcp_discovery.md` for the dynamic discovery mechanism.
